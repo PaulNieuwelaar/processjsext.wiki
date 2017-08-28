@@ -1,0 +1,196 @@
+## Installation & Usage
+1. Download and install the unmanaged solution for Process.js Extensions (recommended).
+1. Download and install [Process.js](https://github.com/PaulNieuwelaar/processjs), which is used to call these actions.
+1. Make sure to publish all customizations if installing the unmanaged solutions.
+1. Create a new JavaScript web resource or use an existing web resource to create your custom functions which will call the process.js functions.
+1. Add a reference to the process.js web resource on your form or view (the other required files are loaded automatically).
+   * For forms, this is simply added through the form properties.
+   * For views, add a "JavaScript Function Action" to the "Command Actions" for your button command, calling the process.js web resource, where the function is "isNaN" (without quotes). Using the Ribbon Workbench to edit the command is recommended.
+![](https://user-images.githubusercontent.com/14048382/29434700-3c95a122-83f8-11e7-8f3b-ef00fcd1f19d.PNG)
+1. Add a reference to your custom JavaScript web resource where you're making the calls to process.js. This should be added after the reference to process.js.
+1. Call your custom function from your JavaScript library, e.g. from the command bar button, or from the form onload event.
+
+## Actions included
+* [Associate](#associate)
+* [Create](#create)
+* [CreateMultiple](#createmultiple)
+* [Delete](#delete)
+* [Disassociate](#disassociate)
+* [Retrieve](#retrieve)
+* [RetrieveMultiple](#retrievemultiple)
+* [SetState](#setstate)
+* [Update](#update)
+* [UpdateMultiple](#updatemultiple)
+
+# Associate
+Associates two records via an existing N:N relationship.
+```javascript
+javascript:
+```
+### Input Parameters
+**Target**
+* **Type: EntityReference.** The primary record to associate with.
+```javascript
+javascript:
+```
+**RelatedEntity**
+* **Type: EntityReference.** The secondary record to associate with.
+```javascript
+javascript:
+```
+**Relationship**
+* **Type: String.** The name of the relationship.
+```javascript
+javascript:
+```
+
+# Create
+Creates an instance of an entity and returns the ID of the new record.
+```javascript
+javascript:
+```
+### Input Parameters
+**Target**
+* **Type: Entity.** The record to be created.
+```javascript
+javascript:
+```
+### Output Parameters
+**Id**
+* **Type: String.** The GUID of the created record.
+```javascript
+javascript:
+```
+
+# CreateMultiple
+Creates multiple records at once. These can be for the same entity, or different entities. The ID's of the created records are not returned.
+```javascript
+javascript:
+```
+### Input Parameters
+**Entities**
+* **Type: EntityCollection.** Collection of entities to create.
+```javascript
+javascript:
+```
+
+# Delete
+Permanently deletes a record from the system.
+```javascript
+javascript:
+```
+### Input Parameters
+**Target**
+* **Type: EntityReference.** The record to delete.
+```javascript
+javascript:
+```
+
+# Disassociate
+Associates two records via an existing N:N relationship.
+```javascript
+javascript:
+```
+### Input Parameters
+**Target**
+* **Type: EntityReference.** The primary record to disassociate with.
+```javascript
+javascript:
+```
+**RelatedEntity**
+* **Type: EntityReference.** The secondary record to disassociate with.
+```javascript
+javascript:
+```
+**Relationship**
+* **Type: String.** The name of the relationship.
+```javascript
+javascript:
+```
+
+## Retrieve
+Retrieves a single record from the system by specifying the GUID of the record to retrieve, and the columns for that record.
+```javascript
+javascript:
+```
+### Input Parameters
+**Target**
+* **Type: EntityReference.** The record to retrieve.
+```javascript
+javascript:
+```
+**ColumnSet**
+* **Type: String.** Comma separated list of fields to retrieve. Leave null to get all columns.
+```javascript
+javascript:
+```
+### Output Parameters
+**Entity**
+* **Type: Entity.** The entity containing the specified columns.
+```javascript
+javascript:
+```
+
+## RetrieveMultiple
+Retrieves a collection of records from the system using the passed in a FetchXML query.
+```javascript
+javascript:
+```
+### Input Parameters
+**Query**
+* **Type: String.** The fetch XML query to execute.
+```javascript
+javascript:
+```
+### Output Parameters
+**EntityCollection**
+* **Type: EntityCollection.** The entity collection containing the results from the fetch XML query.
+```javascript
+javascript:
+```
+
+# SetState
+Sets the status and/or status reason of a record.
+```javascript
+javascript:
+```
+### Input Parameters
+**EntityMoniker**
+* **Type: EntityReference.** The record to update.
+```javascript
+javascript:
+```
+**State**
+* **Type: Integer.** The new status of the record.
+```javascript
+javascript:
+```
+**Status**
+* **Type: Integer.** The new status reason of the record.
+```javascript
+javascript:
+```
+
+# Update
+Updates an existing record.
+```javascript
+javascript:
+```
+### Input Parameters
+**Target**
+* **Type: Entity.** The record including attributes to update.
+```javascript
+javascript:
+```
+
+# UpdateMultiple
+Updates multiple records at once. These can be of the same entity type or different.
+```javascript
+javascript:
+```
+### Input Parameters
+**Entities**
+* **Type: EntityCollection.** A collection of entities to update.
+```javascript
+javascript:
+```
