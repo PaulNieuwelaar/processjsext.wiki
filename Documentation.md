@@ -25,87 +25,190 @@
 ## Associate
 Associates two records via an existing N:N relationship.
 ```javascript
-javascript:
+Process.callAction("mag_Associate",
+    [{
+        key: "Target",
+        type: Process.Type.EntityReference,
+        value: new Process.EntityReference("account", "F77E9AEB-A341-E711-80C2-00155D048D79")
+    },
+    {
+        key: "RelatedEntity",
+        type: Process.Type.EntityReference,
+        value: new Process.EntityReference("contact", "FA4F0602-0314-E711-80C0-00155D048D79")
+    },
+    {
+        key: "Relationship",
+        type: Process.Type.String,
+        value: "mag_account_contact"
+    }],
+    function () {
+        alert("Associate completed");
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Target**
 * **Type: EntityReference.** The primary record to associate with.
 ```javascript
-javascript:
+new Process.EntityReference("account", "F77E9AEB-A341-E711-80C2-00155D048D79")
 ```
 **RelatedEntity**
 * **Type: EntityReference.** The secondary record to associate with.
 ```javascript
-javascript:
+new Process.EntityReference("contact", "FA4F0602-0314-E711-80C0-00155D048D79")
 ```
 **Relationship**
 * **Type: String.** The name of the relationship.
 ```javascript
-javascript:
+"mag_account_contact"
 ```
 
 ## Create
 Creates an instance of an entity and returns the ID of the new record.
 ```javascript
-javascript:
+Process.callAction("mag_Create",
+    [{
+        key: "Target",
+        type: Process.Type.Entity,
+        value: new Process.Entity("account", "507b6ae5-93f3-41c0-9694-2818da155a6d", // Specify new GUID or leave null for CRM to assign
+            {
+                "name": new Process.Attribute("New Account", Process.Type.String),
+                "accountnumber": new Process.Attribute("12345", Process.Type.String)
+            })
+    }],
+    function (params) {
+        var id = params["Id"];
+        alert(id);
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Target**
 * **Type: Entity.** The record to be created.
 ```javascript
-javascript:
+new Process.Entity("account", "507b6ae5-93f3-41c0-9694-2818da155a6d", // Specify new GUID or leave null for CRM to assign
+    {
+        "name": new Process.Attribute("New Account", Process.Type.String),
+        "accountnumber": new Process.Attribute("12345", Process.Type.String)
+    })
 ```
 ### Output Parameters
 **Id**
 * **Type: String.** The GUID of the created record.
 ```javascript
-javascript:
+var id = params["Id"];
+alert(id);
 ```
 
 ## CreateMultiple
 Creates multiple records at once. These can be for the same entity, or different entities. The ID's of the created records are not returned.
 ```javascript
-javascript:
+Process.callAction("mag_CreateMultiple",
+    [{
+        key: "Entities",
+        type: Process.Type.EntityCollection,
+        value: [new Process.Entity("account", null, // Specify new GUID or leave null for CRM to assign
+            {
+                "name": new Process.Attribute("New Account", Process.Type.String),
+                "accountnumber": new Process.Attribute("12345", Process.Type.String)
+            }),
+            new Process.Entity("contact", "276ae2d6-0c34-4144-b92b-f766e8fd54a5", // Specify new GUID or leave null for CRM to assign
+            {
+                "firstname": new Process.Attribute("Frosty", Process.Type.String),
+                "emailaddress1": new Process.Attribute("frosty@frostys.co.nz", Process.Type.String)
+            })]
+    }],
+    function () {
+        alert("CreateMultiple completed");
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Entities**
 * **Type: EntityCollection.** Collection of entities to create.
 ```javascript
-javascript:
+[new Process.Entity("account", null, // Specify new GUID or leave null for CRM to assign
+    {
+        "name": new Process.Attribute("New Account", Process.Type.String),
+        "accountnumber": new Process.Attribute("12345", Process.Type.String)
+    }),
+    new Process.Entity("contact", "276ae2d6-0c34-4144-b92b-f766e8fd54a5", // Specify new GUID or leave null for CRM to assign
+    {
+        "firstname": new Process.Attribute("Frosty", Process.Type.String),
+        "emailaddress1": new Process.Attribute("frosty@frostys.co.nz", Process.Type.String)
+    })]
 ```
 
 ## Delete
 Permanently deletes a record from the system.
 ```javascript
-javascript:
+Process.callAction("mag_Delete",
+    [{
+        key: "Target",
+        type: Process.Type.EntityReference,
+        value: new Process.EntityReference("contact", "276ae2d6-0c34-4144-b92b-f766e8fd54a5")
+    }],
+    function () {
+        alert("Delete completed");
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Target**
 * **Type: EntityReference.** The record to delete.
 ```javascript
-javascript:
+new Process.EntityReference("contact", "276ae2d6-0c34-4144-b92b-f766e8fd54a5")
 ```
 
 ## Disassociate
 Associates two records via an existing N:N relationship.
 ```javascript
-javascript:
+Process.callAction("mag_Disassociate",
+    [{
+        key: "Target",
+        type: Process.Type.EntityReference,
+        value: new Process.EntityReference("account", "F77E9AEB-A341-E711-80C2-00155D048D79")
+    },
+    {
+        key: "RelatedEntity",
+        type: Process.Type.EntityReference,
+        value: new Process.EntityReference("contact", "FA4F0602-0314-E711-80C0-00155D048D79")
+    },
+    {
+        key: "Relationship",
+        type: Process.Type.String,
+        value: "mag_account_contact"
+    }],
+    function () {
+        alert("Disassociate completed");
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Target**
 * **Type: EntityReference.** The primary record to disassociate with.
 ```javascript
-javascript:
+new Process.EntityReference("account", "F77E9AEB-A341-E711-80C2-00155D048D79")
 ```
 **RelatedEntity**
 * **Type: EntityReference.** The secondary record to disassociate with.
 ```javascript
-javascript:
+new Process.EntityReference("contact", "FA4F0602-0314-E711-80C0-00155D048D79")
 ```
 **Relationship**
 * **Type: String.** The name of the relationship.
 ```javascript
-javascript:
+"mag_account_contact"
 ```
 
 ## Retrieve
@@ -262,10 +365,10 @@ Process.callAction("mag_Update",
 * **Type: Entity.** The record including attributes to update.
 ```javascript
 new Process.Entity("account", "F77E9AEB-A341-E711-80C2-00155D048D79",
-{
-    "name": new Process.Attribute("Updated Account", Process.Type.String),
-    "accountnumber": new Process.Attribute("12345", Process.Type.String)
-})
+    {
+        "name": new Process.Attribute("Updated Account", Process.Type.String),
+        "accountnumber": new Process.Attribute("12345", Process.Type.String)
+    })
 ```
 
 ## UpdateMultiple
@@ -298,13 +401,13 @@ Process.callAction("mag_UpdateMultiple",
 * **Type: EntityCollection.** A collection of entities to update.
 ```javascript
 [new Process.Entity("account", "F77E9AEB-A341-E711-80C2-00155D048D79",
-{
-    "name": new Process.Attribute("Updated Account", Process.Type.String),
-    "accountnumber": new Process.Attribute("12345", Process.Type.String)
-}),
-new Process.Entity("contact", "FA4F0602-0314-E711-80C0-00155D048D79",
-{
-    "firstname": new Process.Attribute("Frosty", Process.Type.String),
-    "emailaddress1": new Process.Attribute("frosty@frostys.co.nz", Process.Type.String)
-})]
+    {
+        "name": new Process.Attribute("Updated Account", Process.Type.String),
+        "accountnumber": new Process.Attribute("12345", Process.Type.String)
+    }),
+    new Process.Entity("contact", "FA4F0602-0314-E711-80C0-00155D048D79",
+    {
+        "firstname": new Process.Attribute("Frosty", Process.Type.String),
+        "emailaddress1": new Process.Attribute("frosty@frostys.co.nz", Process.Type.String)
+    })]
 ```
