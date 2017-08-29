@@ -111,86 +111,200 @@ javascript:
 ## Retrieve
 Retrieves a single record from the system by specifying the GUID of the record to retrieve, and the columns for that record.
 ```javascript
-javascript:
+Process.callAction("mag_Retrieve",
+    [{
+        key: "Target",
+        type: Process.Type.EntityReference,
+        value: new Process.EntityReference("account", "F77E9AEB-A341-E711-80C2-00155D048D79")
+    },
+    {
+        key: "ColumnSet",
+        type: Process.Type.String,
+        value: "name,ownerid"
+    }],
+    function (params) {
+        var result = params["Entity"];
+        if (result != null) {
+            var name = result.get("name");
+            var owner = result.get("ownerid").name;
+            alert("Name: " + name + ", Owner: " + owner);
+        }
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Target**
 * **Type: EntityReference.** The record to retrieve.
 ```javascript
-javascript:
+new Process.EntityReference("account", "F77E9AEB-A341-E711-80C2-00155D048D79")
 ```
 **ColumnSet**
 * **Type: String.** Comma separated list of fields to retrieve. Leave null to get all columns.
 ```javascript
-javascript:
+"name,ownerid"
 ```
 ### Output Parameters
 **Entity**
 * **Type: Entity.** The entity containing the specified columns.
 ```javascript
-javascript:
+var result = params["Entity"];
+if (result != null) {
+    var name = result.get("name");
+    var owner = result.get("ownerid").name;
+    alert("Name: " + name + ", Owner: " + owner);
+}
 ```
 
 ## RetrieveMultiple
-Retrieves a collection of records from the system using the passed in a FetchXML query.
+Retrieves a collection of records from the system using the passed in FetchXML query.
 ```javascript
-javascript:
+Process.callAction("mag_RetrieveMultiple",
+    [{
+        key: "Query",
+        type: Process.Type.String,
+        value: "<fetch><entity name='account'><attribute name='name' /></entity></fetch>"
+    }],
+    function (params) {
+        var results = params["EntityCollection"];
+        if (results != null && results.length > 0) {
+            var name = results[0].get("name");
+            alert(name);
+        }
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Query**
 * **Type: String.** The fetch XML query to execute.
 ```javascript
-javascript:
+"<fetch><entity name='account'><attribute name='name' /></entity></fetch>"
 ```
 ### Output Parameters
 **EntityCollection**
 * **Type: EntityCollection.** The entity collection containing the results from the fetch XML query.
 ```javascript
-javascript:
+var results = params["EntityCollection"];
+if (results != null && results.length > 0) {
+    var name = results[0].get("name");
+    alert(name);
+}
 ```
 
 ## SetState
 Sets the status and/or status reason of a record.
 ```javascript
-javascript:
+Process.callAction("mag_SetState",
+    [{
+        key: "EntityMoniker",
+        type: Process.Type.EntityReference,
+        value: new Process.EntityReference("account", "F77E9AEB-A341-E711-80C2-00155D048D79")
+    },
+    {
+        key: "State",
+        type: Process.Type.Int,
+        value: 1 // Inactive
+    },
+    {
+        key: "Status",
+        type: Process.Type.Int,
+        value: -1 // Default
+    }],
+    function () {
+        alert("SetState completed");
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **EntityMoniker**
 * **Type: EntityReference.** The record to update.
 ```javascript
-javascript:
+new Process.EntityReference("account", "F77E9AEB-A341-E711-80C2-00155D048D79")
 ```
 **State**
 * **Type: Integer.** The new status of the record.
 ```javascript
-javascript:
+1
 ```
 **Status**
 * **Type: Integer.** The new status reason of the record.
 ```javascript
-javascript:
+-1
 ```
 
 ## Update
 Updates an existing record.
 ```javascript
-javascript:
+Process.callAction("mag_Update",
+    [{
+        key: "Target",
+        type: Process.Type.Entity,
+        value: new Process.Entity("account", "F77E9AEB-A341-E711-80C2-00155D048D79",
+            {
+                "name": new Process.Attribute("Updated Account", Process.Type.String),
+                "accountnumber": new Process.Attribute("12345", Process.Type.String)
+            })
+    }],
+    function () {
+        alert("Update completed");
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Target**
 * **Type: Entity.** The record including attributes to update.
 ```javascript
-javascript:
+new Process.Entity("account", "F77E9AEB-A341-E711-80C2-00155D048D79",
+{
+    "name": new Process.Attribute("Updated Account", Process.Type.String),
+    "accountnumber": new Process.Attribute("12345", Process.Type.String)
+})
 ```
 
 ## UpdateMultiple
 Updates multiple records at once. These can be of the same entity type or different.
 ```javascript
-javascript:
+Process.callAction("mag_UpdateMultiple",
+    [{
+        key: "Entities",
+        type: Process.Type.EntityCollection,
+        value: [new Process.Entity("account", "F77E9AEB-A341-E711-80C2-00155D048D79",
+            {
+                "name": new Process.Attribute("Updated Account", Process.Type.String),
+                "accountnumber": new Process.Attribute("12345", Process.Type.String)
+            }),
+            new Process.Entity("contact", "FA4F0602-0314-E711-80C0-00155D048D79",
+            {
+                "firstname": new Process.Attribute("Frosty", Process.Type.String),
+                "emailaddress1": new Process.Attribute("frosty@frostys.co.nz", Process.Type.String)
+            })]
+    }],
+    function () {
+        alert("UpdateMultiple completed");
+    },
+    function (error, trace) {
+        alert(error);
+    });
 ```
 ### Input Parameters
 **Entities**
 * **Type: EntityCollection.** A collection of entities to update.
 ```javascript
-javascript:
+[new Process.Entity("account", "F77E9AEB-A341-E711-80C2-00155D048D79",
+{
+    "name": new Process.Attribute("Updated Account", Process.Type.String),
+    "accountnumber": new Process.Attribute("12345", Process.Type.String)
+}),
+new Process.Entity("contact", "FA4F0602-0314-E711-80C0-00155D048D79",
+{
+    "firstname": new Process.Attribute("Frosty", Process.Type.String),
+    "emailaddress1": new Process.Attribute("frosty@frostys.co.nz", Process.Type.String)
+})]
 ```
