@@ -22,7 +22,7 @@
 * [Update](#update)
 * [UpdateMultiple](#updatemultiple)
 
-# Associate
+## Associate
 Associates two records via an existing N:N relationship.
 ```javascript
 javascript:
@@ -44,7 +44,7 @@ javascript:
 javascript:
 ```
 
-# Create
+## Create
 Creates an instance of an entity and returns the ID of the new record.
 ```javascript
 javascript:
@@ -62,7 +62,7 @@ javascript:
 javascript:
 ```
 
-# CreateMultiple
+## CreateMultiple
 Creates multiple records at once. These can be for the same entity, or different entities. The ID's of the created records are not returned.
 ```javascript
 javascript:
@@ -74,7 +74,7 @@ javascript:
 javascript:
 ```
 
-# Delete
+## Delete
 Permanently deletes a record from the system.
 ```javascript
 javascript:
@@ -86,7 +86,7 @@ javascript:
 javascript:
 ```
 
-# Disassociate
+## Disassociate
 Associates two records via an existing N:N relationship.
 ```javascript
 javascript:
@@ -149,7 +149,7 @@ javascript:
 javascript:
 ```
 
-# SetState
+## SetState
 Sets the status and/or status reason of a record.
 ```javascript
 javascript:
@@ -171,7 +171,7 @@ javascript:
 javascript:
 ```
 
-# Update
+## Update
 Updates an existing record.
 ```javascript
 javascript:
@@ -183,7 +183,7 @@ javascript:
 javascript:
 ```
 
-# UpdateMultiple
+## UpdateMultiple
 Updates multiple records at once. These can be of the same entity type or different.
 ```javascript
 javascript:
