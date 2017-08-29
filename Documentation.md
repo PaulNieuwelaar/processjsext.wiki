@@ -3,7 +3,7 @@
 1. Download and install [Process.js](https://github.com/PaulNieuwelaar/processjs), which is used to call these actions.
 1. Make sure to publish all customizations if installing the unmanaged solutions.
 1. Create a new JavaScript web resource or use an existing web resource to create your custom functions which will call the process.js functions.
-1. Add a reference to the process.js web resource on your form or view (the other required files are loaded automatically).
+1. Add a reference to the process.js web resource on your form or view.
    * For forms, this is simply added through the form properties.
    * For views, add a "JavaScript Function Action" to the "Command Actions" for your button command, calling the process.js web resource, where the function is "isNaN" (without quotes). Using the Ribbon Workbench to edit the command is recommended.
 ![](https://user-images.githubusercontent.com/14048382/29434700-3c95a122-83f8-11e7-8f3b-ef00fcd1f19d.PNG)
